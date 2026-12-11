@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  packages: write
 
 jobs:
   generate-release:
@@ -205,6 +206,16 @@ jobs:
           pre=false
           case "$ver_lc" in *-alpha*|*-beta*) pre=true ;; esac
           echo "prerelease=$pre" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to GitHub Packages
+        if: steps.tag_check.outputs.exists != 'true' && steps.pack.outcome == 'success' && steps.tag_recheck.outcome == 'success' && steps.tag_recheck.outputs.abort == 'false'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PACKAGE_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+        run: |
+          set -euo pipefail
+          dotnet nuget push 'artifacts/*.nupkg' --source "$PACKAGE_SOURCE" --api-key "$GITHUB_TOKEN" --skip-duplicate
 
       - name: Create GitHub release and tag
         if: steps.tag_check.outputs.exists != 'true' && steps.pack.outcome == 'success' && steps.tag_recheck.outcome == 'success' && steps.tag_recheck.outputs.abort == 'false'

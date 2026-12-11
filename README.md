@@ -1,6 +1,6 @@
 # aspnetcore-httpclientextensions
 
-[![Build, Test & Coverage](https://github.com/bolorundurowb/aspnetcore-httpclientextensions/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/bolorundurowb/aspnetcore-httpclientextensions/actions/workflows/build-and-test.yml) [![codecov](https://codecov.io/gh/bolorundurowb/aspnetcore-httpclientextensions/graph/badge.svg?token=39Y5TP2LIL)](https://codecov.io/gh/bolorundurowb/aspnetcore-httpclientextensions)  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![NuGet Version](https://img.shields.io/nuget/v/AspNetCore.Http.Extensions)
+[![Build, Test & Coverage](https://github.com/bolorundurowb/aspnetcore-httpclientextensions/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/bolorundurowb/aspnetcore-httpclientextensions/actions/workflows/build-and-test.yml) [![codecov](https://codecov.io/gh/bolorundurowb/aspnetcore-httpclientextensions/graph/badge.svg?token=39Y5TP2LIL)](https://codecov.io/gh/bolorundurowb/aspnetcore-httpclientextensions)  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [GitHub Packages](https://github.com/bolorundurowb/aspnetcore-httpclientextensions/packages)
 
 Small **System.Text.Json** helpers for **`HttpClient`** and **`HttpContent`**: send JSON with POST, PUT, or PATCH, deserialize JSON from responses or arbitrary content, with optional **`JsonSerializerOptions`** and **`CancellationToken`** support.
 
@@ -16,22 +16,29 @@ This project remains useful when you need **.NET Standard 2.0**-friendly extensi
 
 ## Installation
 
-From the [NuGet package **AspNetCore.Http.Extensions**](https://www.nuget.org/packages/AspNetCore.Http.Extensions):
+Install **AspNetCore.Http.Extensions** from [GitHub Packages](https://github.com/bolorundurowb/aspnetcore-httpclientextensions/packages). Add the feed and source mapping to your application's `NuGet.Config`.
+
+```xml
+<configuration>
+  <packageSources>
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="github" value="https://nuget.pkg.github.com/bolorundurowb/index.json" />
+  </packageSources>
+  <packageSourceMapping>
+    <packageSource key="nuget.org">
+      <package pattern="*" />
+    </packageSource>
+    <packageSource key="github">
+      <package pattern="AspNetCore.Http.Extensions" />
+    </packageSource>
+  </packageSourceMapping>
+</configuration>
+```
+
+Set the `NuGetPackageSourceCredentials_github` environment variable to `Username=YOUR_GITHUB_USERNAME;Password=YOUR_TOKEN` in the environment where you run NuGet. Use a GitHub personal access token (classic) with the `read:packages` scope. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-to-github-packages)
 
 ```bash
 dotnet add package AspNetCore.Http.Extensions
-```
-
-**Package Manager Console:**
-
-```powershell
-Install-Package AspNetCore.Http.Extensions
-```
-
-**Paket:**
-
-```bash
-paket add AspNetCore.Http.Extensions
 ```
 
 Add the namespace:

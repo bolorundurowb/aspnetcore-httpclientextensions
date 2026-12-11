@@ -1,11 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Copyright>© 2017-2026, Bolorunduro Winner-Timothy. All Rights reserved.</Copyright>
-    <Version>2.1.0</Version>
+    <Version>2.1.1</Version>
     <PackageLicenseUrl>https://github.com/bolorundurowb/aspnetcore-httpclientextensions/blob/master/LICENSE</PackageLicenseUrl>
     <PackageProjectUrl>https://github.com/bolorundurowb/aspnetcore-httpclientextensions/</PackageProjectUrl>
     <PackageIconUrl>https://upload.wikimedia.org/wikipedia/commons/0/0e/Microsoft_.NET_logo.png</PackageIconUrl>
-    <RepositoryUrl>https://github.com/bolorundurowb/aspnetcore-httpclientextensions/</RepositoryUrl>
+    <RepositoryUrl>https://github.com/bolorundurowb/aspnetcore-httpclientextensions</RepositoryUrl>
     <PackageTags>aspnetcore dotnet csharp httpclient json extensions rest-client http system-text-json nuget</PackageTags>
     <PackageReleaseNotes>- Add CancellationToken support.
 - Add JsonSerializerOptions to all extension methods. 
